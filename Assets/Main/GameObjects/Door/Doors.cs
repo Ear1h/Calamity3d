@@ -13,6 +13,7 @@ public class DoorController : Thinker
     }
     private void Awake()
     {
+        Move.Source = GetComponent<AudioSource>();
         Vector3 angles = Move.Angles;
         Vector3 direction = Move.MoveDirection;
 
@@ -93,10 +94,12 @@ public class DoorController : Thinker
 
         UseTargets(this, activator);
         StartDoorMove(Move.EndPos, DoorHitTop);
+        ActorAudio.Instance.PlaySound(Move.Source, Door.startMoveSound);
     }
 
     private void StartDoorMove(Vector3 end, Action Choise)
     {
+       
         if (Move.MoveCoroutine != null)
             StopCoroutine(Move.MoveCoroutine);
 
@@ -111,6 +114,7 @@ public class DoorController : Thinker
 
     private void DoorHitTop()
     {
+        ActorAudio.Instance.StopSound(Move.Source, Door.loopMoveSound);
         Move.MoveStates = MoveControllerInfo.MoveState.MOVE_STAYUP;
     }
 
@@ -122,11 +126,13 @@ public class DoorController : Thinker
         Move.MoveStates = MoveControllerInfo.MoveState.MOVE_DOWN;
 
         StartDoorMove(Move.StartPos, DoorHitBottom);
+        ActorAudio.Instance.PlaySound(Move.Source, Door.startMoveSound);
     }
 
     private void DoorHitBottom()
     {
         Move.MoveStates = MoveControllerInfo.MoveState.MOVE_STAY;
+        ActorAudio.Instance.StopSound(Move.Source, Door.loopMoveSound);
     }
 
     private IEnumerator DoorMovePosition(Vector3 end, Action Choise)
@@ -136,6 +142,7 @@ public class DoorController : Thinker
 
         while (progress < 1f)
         {
+            ActorAudio.Instance.PlayLoopSound(Move.Source, Door.loopMoveSound);
             progress += Time.deltaTime * Move.Speed;
 
             Vector3 nextPosition = Vector3.Lerp(
@@ -148,6 +155,8 @@ public class DoorController : Thinker
 
             yield return null;
         }
+
+        ActorAudio.Instance.StopSound(Move.Source, Door.startMoveSound);
 
         transform.position = end;
 
@@ -165,6 +174,7 @@ public class DoorController : Thinker
 
         while (true)
         {
+            ActorAudio.Instance.PlayLoopSound(Move.Source, Door.loopMoveSound);
             Move.Progress = Mathf.MoveTowards(
                 Move.Progress,
                 targetProgress,
@@ -200,7 +210,7 @@ public class DoorController : Thinker
         if (toucher.GetHealth() <= 0)
             return;
 
-        if (!(toucher is PlayerPawn player))
+        if (toucher is not PlayerPawn)
             return;
 
         if (!string.IsNullOrEmpty(this.TargetName))

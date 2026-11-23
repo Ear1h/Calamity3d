@@ -1,0 +1,5 @@
+newmtl EYE
+map_Kd ../Textures/EYE.png
+
+newmtl __TB_empty
+

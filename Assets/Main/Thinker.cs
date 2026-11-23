@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System;
 
+[AddComponentMenu("")]
 public class Thinker: MonoBehaviour
 {
     [Header("Target")]
@@ -14,9 +15,11 @@ public class Thinker: MonoBehaviour
     public float Delay;
     public string Message;
 
-    public Thinker Owner;
-    public Thinker Enemy;
-    public Thinker Activator;
+    [HideInInspector] public Thinker Owner;
+    [HideInInspector] public Thinker Enemy;
+    [HideInInspector] public Thinker Activator;
+
+    [HideInInspector] public AudioSource SFXSource;
 
     private bool inUse;
 
@@ -132,7 +135,6 @@ public class Thinker: MonoBehaviour
         if (!string.IsNullOrEmpty(ent.Target))
         {
             t = null;
-            Debug.Log($"SOURCE: {ent.name} | ID: {ent.GetInstanceID()} | TARGET: {ent.Target}");
             while ((t = Find(t, ent.Target)) != null )
             {
                 if (++iterations > maxIterations)

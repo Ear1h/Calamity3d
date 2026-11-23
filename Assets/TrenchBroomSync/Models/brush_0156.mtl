@@ -1,0 +1,6 @@
+newmtl MTL14
+map_Kd ../Textures/MTL14.png
+
+newmtl TILEBR1
+map_Kd ../Textures/TILEBR1.png
+

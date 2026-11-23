@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 [System.Serializable]
@@ -12,7 +11,7 @@ public class MoveControllerInfo
         MOVE_DOWN,
     }
 
-    public MoveState MoveStates;
+    [HideInInspector] public MoveState MoveStates;
 
     [Header("Move Parameters Info")]
     [field: SerializeField] public float Speed { get; set; } = 3f;
@@ -20,7 +19,6 @@ public class MoveControllerInfo
     [field: SerializeField] public Vector3 Angles { get; set; }
 
     [field: SerializeField] public float Wait { get; set; }
-    [field: SerializeField] public string Targetname { get; set; }
 
     [HideInInspector] public BoxCollider LipMesh;
 
@@ -34,4 +32,6 @@ public class MoveControllerInfo
     [HideInInspector] public float Progress;
 
     [HideInInspector] public bool InRange;
+
+    [HideInInspector] public AudioSource Source;
 }

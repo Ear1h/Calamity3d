@@ -8,6 +8,8 @@ public class HealthBonus : HealthItem
         AmountCounter = (1, 200);
         PickupMessageDelay = 1.0f;
 
-        intFlags |= ItemFlagsInternal.AlwaysPickup;
+        intFlags |= (ItemFlagsInternal.AlwaysPickup | ItemFlagsInternal.ItemCount);
+
+        RegisterItemCount();
     }
 }

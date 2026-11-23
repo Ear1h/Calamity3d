@@ -1,0 +1,8 @@
+newmtl MEDIBR20
+map_Kd ../Textures/MEDIBR20.png
+
+newmtl MEFLBR20
+map_Kd ../Textures/MEFLBR20.png
+
+newmtl __TB_empty
+

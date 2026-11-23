@@ -1,9 +1,7 @@
 using UnityEngine;
-using System.Collections;
-using TMPro;
 using System;
-using System.Collections.Generic;
 
+[AddComponentMenu("")]
 public class MainInventory : Actor
 {
     [Flags]
@@ -19,8 +17,10 @@ public class MainInventory : Actor
     {
         None = 0,
         AlwaysPickup = 1 << 0,
+        ItemCount = 1 << 1,
     }
 
+    [SerializeField] protected AudioClip PickupSound;
     protected string PickupMessage;
     
     protected float  PickupMessageDelay;
@@ -51,6 +51,15 @@ public class MainInventory : Actor
 
         return PickupMessage;
     }
+
+    protected void RegisterItemCount()
+    {
+        if (intFlags.HasFlag(ItemFlagsInternal.ItemCount))
+        {
+            LevelInfo.Instance.AddTotalItems();
+        }
+    }
+
 
     protected virtual void RotateItem()
     {
@@ -87,6 +96,10 @@ public class MainInventory : Actor
         Actor actor = other.GetComponent<Actor>();
         if (TryPickup(actor))
         {
+            if (intFlags.HasFlag(ItemFlagsInternal.ItemCount))
+            {
+                LevelInfo.Instance.RegisterItem();
+            }
             Destroy(gameObject);
         }
     }

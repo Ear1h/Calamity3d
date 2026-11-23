@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 public class TriggerJump : TriggerCore
 {
@@ -20,7 +19,7 @@ public class TriggerJump : TriggerCore
             return false;
         }
 
-        if (player.Jump(PowerJump))
+        if (player.Jump(PowerJump, true))
         {
             return true;
         }

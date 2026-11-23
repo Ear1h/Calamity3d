@@ -1,0 +1,8 @@
+newmtl MTL2
+map_Kd ../Textures/MTL2.png
+
+newmtl MTL58
+map_Kd ../Textures/MTL58.png
+
+newmtl __TB_empty
+

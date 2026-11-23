@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 
+
+[AddComponentMenu("")]
 public class TriggerCore: Thinker
 {
     [Flags]

@@ -12,4 +12,6 @@ public class ButtonInfo
         BlueKey = 1 << 1,
         YellowKey = 1 << 2,
     }
+
+    [SerializeField] public AudioClip startMoveSound;
 }

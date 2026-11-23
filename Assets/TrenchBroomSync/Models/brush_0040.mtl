@@ -1,0 +1,5 @@
+newmtl MEDIBR1
+map_Kd ../Textures/MEDIBR1.png
+
+newmtl __TB_empty
+

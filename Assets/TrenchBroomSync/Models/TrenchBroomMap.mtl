@@ -1,2 +1,59 @@
+newmtl EYE
+map_Kd ../Textures/EYE.png
+
+newmtl GRAVL2
+map_Kd ../Textures/GRAVL2.png
+
+newmtl MEDIBR1
+map_Kd ../Textures/MEDIBR1.png
+
+newmtl MEDIBR20
+map_Kd ../Textures/MEDIBR20.png
+
+newmtl MEDIBR8
+map_Kd ../Textures/MEDIBR8.png
+
+newmtl MEFLBR12
+map_Kd ../Textures/MEFLBR12.png
+
+newmtl MEFLBR14
+map_Kd ../Textures/MEFLBR14.png
+
+newmtl MEFLBR2
+map_Kd ../Textures/MEFLBR2.png
+
+newmtl MEFLBR20
+map_Kd ../Textures/MEFLBR20.png
+
+newmtl MEFLBR24
+map_Kd ../Textures/MEFLBR24.png
+
+newmtl MEFLBR45
+map_Kd ../Textures/MEFLBR45.png
+
+newmtl MEFLBR58
+map_Kd ../Textures/MEFLBR58.png
+
+newmtl MEFLBR63
+map_Kd ../Textures/MEFLBR63.png
+
+newmtl MTL12
+map_Kd ../Textures/MTL12.png
+
+newmtl MTL14
+map_Kd ../Textures/MTL14.png
+
+newmtl MTL2
+map_Kd ../Textures/MTL2.png
+
+newmtl MTL40
+map_Kd ../Textures/MTL40.png
+
+newmtl MTL58
+map_Kd ../Textures/MTL58.png
+
+newmtl TILEBR1
+map_Kd ../Textures/TILEBR1.png
+
 newmtl __TB_empty
 

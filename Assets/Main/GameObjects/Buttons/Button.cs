@@ -2,10 +2,10 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class Button : Thinker
+public class ButtonController : Thinker
 {
     [SerializeField] private MoveControllerInfo Move;
-    [SerializeField] private ButtonInfo btn;
+    [SerializeField] private ButtonInfo Button;
 
     public void SetRange(bool choise)
     {
@@ -13,6 +13,7 @@ public class Button : Thinker
     }
     private void Awake()
     {
+        Move.Source = GetComponent<AudioSource>();
         Vector3 angles = Move.Angles;
         Vector3 direction = Move.MoveDirection;
 
@@ -66,6 +67,7 @@ public class Button : Thinker
 
         Move.MoveStates = MoveControllerInfo.MoveState.MOVE_UP;
 
+        ActorAudio.Instance.PlaySound(Move.Source, Button.startMoveSound);
         StartButtonMove(Move.EndPos, ButtonWait);
     }
 
@@ -141,8 +143,8 @@ public class Button : Thinker
         Actor toucher = other.GetComponentInParent<Actor>();
         if (toucher.GetHealth() <= 0)
             return;
-
-        if (!(toucher is PlayerPawn player))
+        
+        if (toucher is not PlayerPawn)
             return;
 
         if (!string.IsNullOrEmpty(this.TargetName))

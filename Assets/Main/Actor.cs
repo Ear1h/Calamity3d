@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using Unity.Properties;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Actor: Thinker, IDamageable
 {
     private int _health;
-
+    protected AudioSource Source;
+    [SerializeField] protected AudioClip DeathSound;
+    [SerializeField] protected AudioClip HurtSound;
     public int Health
     {
         get => _health;
@@ -21,6 +21,7 @@ public class Actor: Thinker, IDamageable
     private readonly List<MonoBehaviour> inventory = new List<MonoBehaviour>();
     protected virtual void Awake() 
     {
+        Source = GetComponent<AudioSource>();
         Health = MaxHealth;
     }
 
@@ -34,35 +35,6 @@ public class Actor: Thinker, IDamageable
         return Health;
     }
 
-    public void AddInventory(MonoBehaviour item)
-    {
-        if (item == null)
-            return;
-
-        inventory.Add(item);
-    }
-
-    public bool CheckInventory<T>()
-    {
-        foreach (MonoBehaviour item in inventory)
-        {
-            if (item is T)
-                return true;
-        }
-
-        return false;
-    }
-
-    public T GetInventory<T>()
-    {
-        foreach (MonoBehaviour item in inventory)
-        {
-            if (item is T typedItem)
-                return typedItem;
-        }
-
-        return default(T);
-    }
     public bool GiveBody(int num, int max = 0)
     {
         num = Mathf.Clamp(num, -65535, 65535);
@@ -101,13 +73,15 @@ public class Actor: Thinker, IDamageable
         return false;
     }
 
-    public virtual void KillActor(GameObject inflictor, Actor source)
+    public virtual void KillActor(Thinker inflictor, Thinker source)
     {
 
     }
 
-    public virtual int DamageActor(int damage, Actor source, GameObject inflictor)
+    public virtual int DamageActor(int damage, Thinker source, Thinker inflictor)
     {
+        if (Health > 0)
+            ActorAudio.Instance.PlaySound(Source, HurtSound);
         Health -= damage;
         if (Health <= 0)
         {
@@ -123,5 +97,4 @@ public class Actor: Thinker, IDamageable
     {
         return GetComponent<MainInventory>();
     }
-
 }

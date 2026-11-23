@@ -21,6 +21,7 @@ public class HUD : MonoBehaviour
     private bool deathHeartStarted;
 
     [SerializeField] private Text healthtext;
+    [SerializeField] private Text itemtext;
     [SerializeField] private PlayerPawn player;
 
     [SerializeField] private Image DeathheartImage;
@@ -54,6 +55,7 @@ public class HUD : MonoBehaviour
 
     private void Update()
     {
+        itemtext.text = LevelInfo.Instance.FoundItems.ToString() + "/" + LevelInfo.Instance.TotalItems;
         showhealth = SmoothCount(showhealth, realhealth);
         healthtext.text = showhealth.ToString();
 

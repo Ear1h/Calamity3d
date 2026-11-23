@@ -23,4 +23,9 @@ public class DoorControllerInfo
 
     [field: SerializeField] public KeyType Keys { get; set; }
     [field: SerializeField] public DoorFlags Flags { get; set; }
+
+    [HideInInspector]   public AudioSource Source;
+    [SerializeField]    public AudioClip startMoveSound;
+    [SerializeField]    public AudioClip loopMoveSound;
+    [SerializeField]    public AudioClip stopMoveSound;
 }

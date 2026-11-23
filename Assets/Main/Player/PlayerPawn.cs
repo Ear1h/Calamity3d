@@ -1,9 +1,5 @@
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using TMPro;
-using UnityEngine.Experimental.GlobalIllumination;
-using UnityEngine.UIElements;
 
 public class PlayerPawn: Actor
 {
@@ -15,7 +11,7 @@ public class PlayerPawn: Actor
         PLR_DEAD,
     }
 
-    public PlayerStates PlayerState;
+    [HideInInspector] public PlayerStates PlayerState;
 
     // Player Movement
 
@@ -32,7 +28,7 @@ public class PlayerPawn: Actor
 
     private readonly float EarthGravity = 9.8f;
 
-    public Vector3 MoveDirection = Vector3.zero;
+    [HideInInspector] public Vector3 MoveDirection = Vector3.zero;
     
 
     private CharacterController cahrCon;
@@ -46,6 +42,14 @@ public class PlayerPawn: Actor
 
     [SerializeField] private bool   AllowRegeneration = true;
 
+    [SerializeField] protected AudioClip StartSound;
+    [SerializeField] protected AudioClip JumpSound;
+    [SerializeField] protected AudioClip LandSound;
+    [SerializeField] protected AudioClip StepSound;
+
+    [SerializeField] public float StepRate = 2.0f;
+    private float NextStep = 0.0f;
+
     private float RegenRate = 0.0f;
 
     // Jump
@@ -58,12 +62,12 @@ public class PlayerPawn: Actor
 
     private void Start()
     {
-
         PlayerState = PlayerStates.PLR_ALIVE;
         cahrCon = GetComponent<CharacterController>();
         rb = GetComponent<Rigidbody>();
 
         DamageCount = 0;
+        ActorAudio.Instance.PlaySound(Source, StartSound);
     }
 
     public void FixedUpdate()
@@ -83,8 +87,13 @@ public class PlayerPawn: Actor
             GiveBody(RegenerationStep, RegenerationLimit);
     }
 
+    bool Once = true;
     virtual protected void DeathThink()
     {
+        if (Once)
+            ActorAudio.Instance.PlaySound(Source, DeathSound);
+
+        Once = false;
         HUD.Instance.StartDeathHeart();
         if (Input.GetKey(KeyCode.E))
         {
@@ -114,14 +123,6 @@ public class PlayerPawn: Actor
         else
             AirMove();
 
-        /*
-        if (OnLadder)
-        {
-            LadderMove();
-            return;
-        }
-        */
-
         if (!cahrCon.isGrounded)
         {
             MoveDirection.y -= EarthGravity * Time.deltaTime;
@@ -133,7 +134,10 @@ public class PlayerPawn: Actor
         if (cahrCon.isGrounded && !WasGrounded)
         {
             if (FallSpeed > 1f)
+            {
+                ActorAudio.Instance.PlaySound(Source, LandSound);
                 PlayerCameraControll.StartLanding(FallSpeed);
+            }
 
             FallSpeed = 0f;
         }
@@ -144,23 +148,16 @@ public class PlayerPawn: Actor
             DamageCount--;
     }
 
-    public bool Jump(float jump)
+    public bool Jump(float jump, bool triggered)
     {
-        if (cahrCon.isGrounded)
-        {
-            MoveDirection.y = jump;
-            return true;
-        }
+        if (triggered)
+        { MoveDirection.y = jump; return true; }
 
         return false;
+
     }
 
-    public void Stop()
-    {
-        MoveDirection = Vector3.zero;
-    }
-
-    public override int DamageActor(int damage, Actor source, GameObject inflictor)
+    public override int DamageActor(int damage, Thinker source, Thinker inflictor)
     {
         if (Health <= 0)
             return base.DamageActor(damage, source, inflictor);
@@ -174,7 +171,7 @@ public class PlayerPawn: Actor
 
     }
 
-    public override void KillActor(GameObject inflictor, Actor source)
+    public override void KillActor(Thinker inflictor, Thinker source)
     {
         base.KillActor(inflictor, source);
 
@@ -252,6 +249,7 @@ public class PlayerPawn: Actor
 
         JumpHeld = true;
 
+        ActorAudio.Instance.PlaySound(Source, JumpSound);
         MoveDirection.y = JumpSpeed;
         return true;
     }
@@ -302,16 +300,33 @@ public class PlayerPawn: Actor
 
         WishSpeed = WishDir.magnitude;
 
+        if (cahrCon.isGrounded && WishSpeed > 0.1f)
+        {
+            if (Time.time > NextStep)
+            {
+                NextStep = Time.time + StepRate;
+                ActorAudio.Instance.PlaySound(Source, StepSound);
+            }
+        }
+
         if (WishSpeed > 1f)
         {
             WishDir.Normalize();
             WishSpeed = 1f;
         }
 
+
+
+
         WishSpeed *= WalkSpeed;
 
         CalamityAcceleration(WishDir, WishSpeed, Accel);
         
+    }
+
+    public void PlayPickupSound(AudioClip PickupClip)
+    {
+        ActorAudio.Instance.PlaySound(Source, PickupClip);
     }
 
     /*

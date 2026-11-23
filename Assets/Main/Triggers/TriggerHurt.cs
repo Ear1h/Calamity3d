@@ -27,7 +27,7 @@ public class TriggerHurt : TriggerCore
         nextDamage = Time.time + DamageRate;
         if (DamageCount > 0)
         {
-            toucher.DamageActor(DamageCount, null, null);
+            toucher.DamageActor(DamageCount, this, null);
         }
 
         else

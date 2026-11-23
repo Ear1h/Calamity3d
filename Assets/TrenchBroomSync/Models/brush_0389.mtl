@@ -1,0 +1,5 @@
+newmtl MTL12
+map_Kd ../Textures/MTL12.png
+
+newmtl __TB_empty
+

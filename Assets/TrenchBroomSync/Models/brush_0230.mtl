@@ -1,0 +1,5 @@
+newmtl MEFLBR14
+map_Kd ../Textures/MEFLBR14.png
+
+newmtl __TB_empty
+

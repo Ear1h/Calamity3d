@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[AddComponentMenu("")]
 public class HealthItem: MainInventory
 {
     protected string LowHealthMessage;
@@ -38,12 +39,14 @@ public class HealthItem: MainInventory
 
         if (player.GiveBody(Amount, MaxAmount))
         {
+            player.PlayPickupSound(PickupSound);
             StringMessage();
             return true;
         }
 
         if (intFlags.HasFlag(ItemFlagsInternal.AlwaysPickup))
         {
+            player.PlayPickupSound(PickupSound);
             StringMessage();
             return true;
         }
